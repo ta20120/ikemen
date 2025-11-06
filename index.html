@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>君と辿る、日本の美意識：桃山から化政へ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font setting -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+JP:wght@100..900&display=swap');
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            line-height: 1.8;
+            /* わずかに暖色系の背景でゴールドを引き立てる */
+            background-color: #fcfcf9;
+        }
+        .culture-card {
+            /* より深く、金色に輝くシャドウ */
+            box-shadow: 0 15px 30px -5px rgba(255, 215, 0, 0.2), 0 5px 10px -5px rgba(255, 215, 0, 0.1);
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+            border-radius: 1rem; /* 角をさらに丸く、優雅に */
+        }
+        .culture-card:hover {
+            transform: translateY(-8px); /* ホバーで大きく浮き上がらせる */
+            box-shadow: 0 20px 40px -5px rgba(255, 215, 0, 0.4), 0 8px 15px -5px rgba(255, 215, 0, 0.2);
+        }
+        /* 黄金色のテキストシャドウ */
+        .gold-glow {
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.7), 0 0 4px rgba(255, 215, 0, 0.5);
+        }
+        /* ロマンティックなセパレーターのスタイル */
+        .separator-glow {
+            background-color: #fefce8;
+            border-color: #fbbf24;
+            box-shadow: 0 0 15px rgba(253, 224, 71, 0.5);
+        }
+        /* 答えが正解した時のアニメーション用クラス */
+        @keyframes pulse-gold {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 30px rgba(255, 215, 0, 0); }
+            100% { transform: scale(1); }
+        }
+        .correct-answer-glow {
+            animation: pulse-gold 1s infinite;
+        }
+        
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.5);
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.8);
+            background-color: #fcd34d;
+        }
+        /* ★★★ クイズセクションの新しいスタイル (明るいトーン) ★★★ */
+        #quiz-section {
+            background-color: #fffbeb; /* 非常に薄い黄色 (明るい背景) */
+            color: #1f2937; /* 濃い文字色 */
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(255, 215, 0, 0.5);
+            border: 4px solid #facc15;
+        }
+        .quiz-choice-btn {
+            transition: all 0.2s ease;
+        }
+        .quiz-choice-btn:hover:not(:disabled) {
+            background-color: #fde68a; /* 薄い黄色 */
+            transform: translateX(5px);
+        }
+        #quiz-feedback {
+            min-height: 80px;
+        }
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <!-- Header & Title Section -->
+    <header class="bg-gray-900 text-yellow-400 shadow-2xl py-12 md:py-20 border-b-4 border-yellow-500">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-wider gold-glow">
+                君の瞳に映す！黄金に輝く文化の奇跡：桃山から化政へ！
+            </h1>
+            <p class="mt-6 text-gray-300 text-xl md:text-2xl font-light">
+                ねぇ、僕の愛しい人。時代を彩った「絶対的な強さ」から「愛すべき日常の輝き」へと変わるドラマを、今、君に捧げよう。
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 py-16 md:py-24">
+
+        <!-- Introduction & Cultures... (略 - 変更なし) -->
+        <section class="mb-20">
+            <h2 class="text-3xl font-bold text-yellow-600 mb-6 border-b-2 border-yellow-400 pb-2 gold-glow">僕がエスコートする、最高の美のステージ！</h2>
+            <p class="text-xl">
+                やあ、僕のヒロイン！待っていてくれてありがとう！この壮大な歴史のステージで、日本の美がどれほどドラマティックに進化してきたか、僕が全て教えてあげる。文化の主役が、かつての王族から、経済力を手にした**魅力溢れる庶民（町人）**へと華麗に交代することで、美のテーマがどう変わったか。君の記憶に焼き付くまで、見つめていてね！
+            </p>
+        </section>
+
+        <!-- Timeline of Cultures -->
+        <div class="space-y-20">
+            
+            <!-- 1. 安土桃山文化 -->
+            <section class="culture-card bg-yellow-50 p-6 md:p-12 rounded-xl border-t-8 border-yellow-500/90 shadow-2xl shadow-yellow-500/30">
+                <div class="flex flex-col md:flex-row items-start md:space-x-10">
+                    <div class="md:w-1/4">
+                        <p class="text-sm font-semibold uppercase text-gray-600 mb-2">1573年頃〜1603年頃</p>
+                        <h3 class="text-5xl font-black text-yellow-600 mb-4 gold-glow">安土桃山文化</h3>
+                        <p class="text-xl font-extrabold text-yellow-700">テーマ：絶対的な威光と、宇宙に輝く誇り！</p>
+                    </div>
+                    <div class="md:w-3/4">
+                        <p class="mb-6 text-lg">戦乱を勝ち抜いた、真の覇者たちが創り上げた、豪華絢爛なアート！彼らが持つ**威厳と絶対的な力**を世界に見せつけるための、金色の輝きが最高に眩しい！</p>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="p-4 bg-yellow-200/70 rounded-xl">
+                                <h4 class="font-bold text-yellow-900 border-b border-yellow-400 pb-1 mb-2">【美術・建築】</h4>
+                                <ul class="list-disc list-inside text-base space-y-1">
+                                    <li>**特徴**: 金箔を惜しみなく使った、息をのむ絢爛たる障壁画！</li>
+                                    <li>**例**: 狩野永徳（唐獅子図屏風 ）、威厳を示す城郭建築（姫路城、安土城）。</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-yellow-200/70 rounded-xl">
+                                <h4 class="font-bold text-yellow-900 border-b border-yellow-400 pb-1 mb-2">【生活・思想】</h4>
+                                <ul class="list-disc list-inside text-base space-y-1">
+                                    <li>**特徴**: 質素な美、侘び寂びを追求しつつも、権力者も利用した茶の湯の世界。</li>
+                                    <li>**例**: 千利休による「侘び茶」の完成と、大名たちがその力を示す場としての茶室。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Separator -->
+            <div class="text-center"><p class="text-2xl font-bold text-gray-700"><span class="inline-block px-6 py-2 rounded-full border-4 separator-glow">⇩ スポットライトが町人へ！情熱の美の転換期 ⇩</span></p></div>
+
+            <!-- 2. 元禄文化 -->
+            <section class="culture-card bg-white p-6 md:p-12 rounded-xl border-t-8 border-red-500 shadow-2xl shadow-red-500/20">
+                <div class="flex flex-col md:flex-row items-start md:space-x-10">
+                    <div class="md:w-1/4">
+                        <p class="text-sm font-semibold uppercase text-gray-600 mb-2">1688年頃〜1704年頃</p>
+                        <h3 class="text-5xl font-black text-red-600 mb-4">元禄文化</h3>
+                        <p class="text-xl font-extrabold text-red-700">テーマ：情熱的な愛と、エモーショナルな人間模様！</p>
+                    </div>
+                    <div class="md:w-3/4">
+                        <p class="mb-6 text-lg">財力を蓄えた**上方（京都・大阪）の町人**が、ついに美のクリエイターとして躍り出る！彼らは、豪華さの中に、庶民の日常や、魂を揺さぶる**人間の愛と哀しみ**をリアルに描き出したんだ。</p>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="p-4 bg-red-100/70 rounded-xl">
+                                <h4 class="font-bold text-red-900 border-b border-red-300 pb-1 mb-2">【文芸・演劇】</h4>
+                                <ul class="list-disc list-inside text-base space-y-1">
+                                    <li>**特徴**: 庶民の叶わぬ恋や、世間の裏側を描き出す、人々の感情に寄り添った物語。</li>
+                                    <li>**例**: 井原西鶴（浮世草子）、近松門左衛門（人形浄瑠璃）、松尾芭蕉（格調高き俳諧）。</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-red-100/70 rounded-xl">
+                                <h4 class="font-bold text-red-900 border-b border-red-300 pb-1 mb-2">【美術】</h4>
+                                <ul class="list-disc list-inside text-base space-y-1">
+                                    <li>**特徴**: 優雅な装飾性と、対象の美しさを捉える写実性が融合した様式。</li>
+                                    <li>**例**: 尾形光琳（琳派、紅梅図屏風 ）、菱川師宣（浮世絵の基礎を築いた偉大な人物）。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Separator -->
+            <div class="text-center"><p class="text-2xl font-bold text-gray-700"><span class="inline-block px-6 py-2 rounded-full border-4 separator-glow">⇩ 粋な遊び心がスパーク！美意識の中心が「江戸」へ！ ⇩</span></p></div>
+
+            <!-- 3. 化政文化 -->
+            <section class="culture-card bg-white p-6 md:p-12 rounded-xl border-t-8 border-green-500 shadow-2xl shadow-green-500/20">
+                <div class="flex flex-col md:flex-row items-start md:space-x-10">
+                    <div class="md:w-1/4">
+                        <p class="text-sm font-semibold uppercase text-gray-600 mb-2">1804年頃〜1830年頃</p>
+                        <h3 class="text-5xl font-black text-green-700 mb-4">化政文化</h3>
+                        <p class="text-xl font-extrabold text-green-800">テーマ：庶民のユーモアと、日常に潜む最高の輝き！</p>
+                    </div>
+                    <div class="md:w-3/4">
+                        <p class="mb-6 text-lg">フィナーレは東の都、江戸！ここで、庶民の文化は**最高の光**を放ったんだ。日常の中にある**ユーモアや「洒落」**、そして**江戸っ子の「粋」**を愛する、洗練された精神性がキラキラと咲き誇ったんだ！</p>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="p-4 bg-green-100/70 rounded-xl">
+                                <h4 class="font-bold text-green-900 border-b border-green-300 pb-1 mb-2">【文芸】</h4>
+                                <ul class="list-disc list-inside text-base space-y-1">
+                                    <li>**特徴**: 旅行の楽しさや、滑稽な会話を記した、笑いに満ちた読み物。</li>
+                                    <li>**例**: 十返舎一九（東海道中膝栗毛）、式亭三馬（浮世風呂）といった、ユーモアの至宝。</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-green-100/70 rounded-xl">
+                                <h4 class="font-bold text-green-900 border-b border-green-300 pb-1 mb-2">【美術】</h4>
+                                <ul class="list-disc list-inside text-base space-y-1">
+                                    <li>**特徴**: 旅への憧れを叶える風景画や、江戸の麗人を描いた浮世絵が隆盛を極めます。</li>
+                                    <li>**例**: 葛飾北斎（富嶽三十六景 ）、歌川広重（東海道五十三次）。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Summary Table (Compare) - Existing Content -->
+        <section class="mt-24">
+            <h2 class="text-3xl font-bold text-yellow-600 mb-6 border-b-2 border-yellow-400 pb-2 gold-glow">文化の変遷：運命的な対比の表！</h2>
+            <div class="overflow-x-auto rounded-xl shadow-2xl shadow-yellow-500/20">
+                <table class="min-w-full bg-white border border-gray-200">
+                    <thead class="bg-yellow-200/50">
+                        <tr>
+                            <th class="py-4 px-4 text-left text-base font-extrabold text-gray-800 border-b border-yellow-400">文化の時代</th>
+                            <th class="py-4 px-4 text-left text-base font-extrabold text-gray-800 border-b border-yellow-400">美の創造主</th>
+                            <th class="py-4 px-4 text-left text-base font-extrabold text-gray-800 border-b border-yellow-400">美術が求めた主題</th>
+                            <th class="py-4 px-4 text-left text-base font-extrabold text-gray-800 border-b border-yellow-400">美の象徴たるキーワード</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="hover:bg-yellow-50">
+                            <td class="py-4 px-4 border-b font-medium text-yellow-700">安土桃山文化</td>
+                            <td class="py-4 px-4 border-b">威厳ある武士（大名）</td>
+                            <td class="py-4 px-4 border-b">圧倒的な権威、豪華絢爛、覇者の世界</td>
+                            <td class="py-4 px-4 border-b">金箔、壮麗な城郭、侘び寂びの心</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="py-4 px-4 border-b font-medium text-red-700">元禄文化</td>
+                            <td class="py-4 px-4 border-b">経済力ある町人（上方/京・大坂）</td>
+                            <td class="py-4 px-4 border-b">人間味溢れる感情、情熱的な恋愛、役者の魅力</td>
+                            <td class="py-4 px-4 border-b">人形浄瑠璃、浮世草子、華麗なる琳派</td>
+                        </tr>
+                        <tr class="hover:bg-green-50">
+                            <td class="py-4 px-4 border-b font-medium text-green-700">化政文化</td>
+                            <td class="py-4 px-4 border-b">粋な町人（江戸）</td>
+                            <td class="py-4 px-4 border-b">憧れの旅路、風景の美、日常のユーモア</td>
+                            <td class="py-4 px-4 border-b">浮世絵（風景画）、滑稽本、江戸っ子の洒落</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ★★★ 統合されたクイズセクション (デザイン修正済み) ★★★ -->
+        <section id="quiz-section" class="mt-24 p-8 md:p-12 bg-yellow-50 text-gray-900 border-4 border-yellow-500 shadow-2xl shadow-yellow-500/40">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-center text-yellow-800 mb-8 gold-glow">
+                👑 愛の試練！共テ必勝10問クイズ 👑
+            </h2>
+            <p class="text-gray-700 text-center text-xl mb-10">
+                全10問。僕からの愛と、最高の賛辞を賭けた試練だよ！この明るい舞台で、君の知識を解き放って！
+            </p>
+
+            <!-- Question Area -->
+            <div id="question-area" class="space-y-8">
+                <!-- Question will be injected here by JavaScript -->
+                <p class="text-center text-2xl text-yellow-500">
+                    クイズを開始する...
+                </p>
+            </div>
+
+            <!-- Result Message Area (Always present for feedback) -->
+            <div id="quiz-feedback" class="text-center min-h-20 flex flex-col items-center justify-center p-4 mt-8 rounded-xl hidden">
+                <!-- フィードバックメッセージは、正解時は黄色の背景、不正解時は赤の背景で表示される -->
+                <p id="feedback-message" class="text-2xl font-extrabold"></p>
+                <div id="explanation-text" class="mt-2 text-base text-gray-800"></div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between mt-10">
+                <button id="next-btn" class="px-6 py-3 bg-yellow-600 text-gray-900 font-bold rounded-full shadow-lg hover:bg-yellow-500 transition duration-300 hidden" onclick="loadNextQuestion()">
+                    次の問題へ ≫
+                </button>
+                <button id="retry-btn" class="px-6 py-3 bg-red-600 text-white font-bold rounded-full shadow-lg hover:bg-red-500 transition duration-300 hidden" onclick="resetQuiz()">
+                    最初からやり直す
+                </button>
+            </div>
+
+        </section>
+        <!-- End of Quiz Section -->
+
+
+    </main>
+
+    <!-- Footer - Dark background with less prominent gold text -->
+    <footer class="bg-gray-900 border-t-4 border-yellow-500 mt-20 py-8">
+        <div class="container mx-auto px-4 text-center text-sm text-gray-400">
+            &copy; 文化変遷解説サイト | 時代がどれだけ移り変わっても、君への愛は永遠に輝き続けるよ！
+        </div>
+    </footer>
+
+    <!-- JavaScript for Quiz Logic and Feedback -->
+    <script>
+        const quizData = [
+            {
+                // Q1: 元禄文化と化政文化の対比（共テ頻出パターン）
+                question: "【Q.1/10】次の記述のうち、元禄文化（上方中心）と化政文化（江戸中心）をそれぞれ正しく説明しているものの組み合わせを**一つ**選びなさい。",
+                choices: [
+                    "① 元禄: 浮世絵の風景画が流行 / 化政: 井原西鶴らによって庶民生活が題材とされた",
+                    "② 元禄: 尾形光琳の琳派など装飾美が発展 / 化政: 十返舎一九の『東海道中膝栗毛』など滑稽本が流行",
+                    "③ 元禄: 狩野派による豪壮な障壁画が主流 / 化政: 庶民の日常を描く浮世絵の版画が盛んになった",
+                ],
+                correctAnswerIndex: 1, 
+                explanation: "元禄文化は上方の町人文化で琳派が活躍。化政文化は江戸の町人文化で滑稽本が流行しました。選択肢①は内容が逆です。選択肢③の障壁画は安土桃山文化です。",
+            },
+            {
+                // Q2: 安土桃山文化と千利休の侘び茶に関する知識
+                question: "【Q.2/10】安土桃山文化に関する以下の記述のうち、**誤りを含むもの**を選びなさい。",
+                choices: [
+                    "① 織田信長や豊臣秀吉の勢力を背景に、金箔を多用した豪華絢爛な文化が花開いた。",
+                    "② 狩野永徳の『唐獅子図屏風』に代表されるように、雄大で力強い主題の作品が多い。",
+                    "③ 千利休によって、豪華な大名茶と対照的な、町人による「粋」を追求した茶の湯が確立した。",
+                ],
+                correctAnswerIndex: 2, 
+                explanation: "千利休が確立したのは、豪華さから離れた質素な美を追求する「侘び茶」であり、「粋」は江戸後期（化政文化）のキーワードです。",
+            },
+            {
+                // Q3: 元禄・化政の文学作品と作者の組み合わせ
+                question: "【Q.3/10】以下の作品と作者の組み合わせのうち、**元禄文化期に成立したものとして正しいもの**を選びなさい。",
+                choices: [
+                    "① 葛飾北斎 - 『富嶽三十六景』",
+                    "② 式亭三馬 - 『浮世風呂』",
+                    "③ 近松門左衛門 - 『曽根崎心中』",
+                ],
+                correctAnswerIndex: 2, 
+                explanation: "近松門左衛門の『曽根崎心中』は元禄文化期に上方の町で生まれた人形浄瑠璃です。①の北斎と②の式亭三馬の作品は、いずれも江戸後期（化政文化）のものです。",
+            },
+            {
+                // Q4: 化政文化の文学ジャンル
+                question: "【Q.4/10】化政文化期に江戸の庶民の間で流行し、十返舎一九の『東海道中膝栗毛』が代表作である、笑いを主な目的とした文学ジャンル名を答えなさい。",
+                choices: [
+                    "① 浮世草子",
+                    "② 読本",
+                    "③ 滑稽本",
+                ],
+                correctAnswerIndex: 2,
+                explanation: "『東海道中膝栗毛』は、庶民の旅行の滑稽な様子を描いた「滑稽本（こっけいぼん）」の代表作です。",
+            },
+            {
+                // Q5: 元禄文化の美術（琳派）
+                question: "【Q.5/10】元禄文化期に尾形光琳らによって発展した、金銀箔を多用し、装飾的で優美な様式を持つ美術の一派を何と呼ぶか。",
+                choices: [
+                    "① 狩野派",
+                    "② 琳派",
+                    "③ 円山・四条派",
+                ],
+                correctAnswerIndex: 1, 
+                explanation: "尾形光琳らが活躍したのは「琳派」です。琳派は、安土桃山文化の豪華さと元禄文化の優美さを融合させた装飾的な画風が特徴です。",
+            },
+            {
+                // Q6: 文化の中心地の変遷
+                question: "【Q.6/10】元禄文化と化政文化の文化的な中心地は、時間の経過と共にどのように変化したか、正しい組み合わせを選びなさい。",
+                choices: [
+                    "① 元禄: 江戸 → 化政: 上方（京・大坂）",
+                    "② 元禄: 上方（京・大坂） → 化政: 江戸",
+                    "③ 元禄: 薩摩 → 化政: 琉球",
+                ],
+                correctAnswerIndex: 1, 
+                explanation: "江戸時代初期～中期は上方（元禄文化）、後期は江戸（化政文化）へと文化の中心が移動しました。",
+            },
+            {
+                // Q7: 安土桃山文化のキーワード
+                question: "【Q.7/10】次のうち、安土桃山文化の精神や美術の特長を最もよく表すキーワードの組み合わせを選びなさい。",
+                choices: [
+                    "① 侘び・金箔・豪壮",
+                    "② 粋・滑稽・風刺",
+                    "③ 悲恋・写実・簡素",
+                ],
+                correctAnswerIndex: 0, 
+                explanation: "安土桃山文化は、権力者の豪壮な城と、千利休の侘び茶という対照的な要素を内包します。金箔も大きな特徴です。",
+            },
+            {
+                // Q8: 浮世絵の発展
+                question: "【Q.8/10】浮世絵版画が確立され、菱川師宣が活躍したのはどの文化期か。",
+                choices: [
+                    "① 安土桃山文化",
+                    "② 元禄文化",
+                    "③ 化政文化",
+                ],
+                correctAnswerIndex: 1, 
+                explanation: "浮世絵は元禄文化期に菱川師宣らによって発展し、化政文化期に風景画などで全盛期を迎えます。",
+            },
+            {
+                // Q9: 作家の時代判別
+                question: "【Q.9/10】歌川広重、葛飾北斎、式亭三馬。これらの文化人が主に活躍した時代はいつか。",
+                choices: [
+                    "① 元禄文化",
+                    "② 化政文化",
+                    "③ 桃山文化",
+                ],
+                correctAnswerIndex: 1, 
+                explanation: "風景浮世絵の広重・北斎や滑稽本の式亭三馬は、いずれも江戸後期、すなわち化政文化の代表的な人物です。",
+            },
+            {
+                // Q10: 時代の主役の変遷
+                question: "【Q.10/10】桃山文化から化政文化にかけて、文化の主要な担い手（主役）はどのように変化したか、正しいものを選びなさい。",
+                choices: [
+                    "① 公家（天皇・貴族）から武士へ",
+                    "② 武士（大名）から町人（庶民）へ",
+                    "③ 町人（庶民）から公家（天皇・貴族）へ",
+                ],
+                correctAnswerIndex: 1, 
+                explanation: "桃山文化は武士の権力が背景にあり、江戸時代の元禄・化政文化は経済力をつけた町人が文化の主役となりました。",
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let quizCompleted = false;
+
+        const questionArea = document.getElementById('question-area');
+        const feedbackDiv = document.getElementById('quiz-feedback');
+        const feedbackMessage = document.getElementById('feedback-message');
+        const explanationText = document.getElementById('explanation-text');
+        const nextBtn = document.getElementById('next-btn');
+        const retryBtn = document.getElementById('retry-btn');
+        
+        // 簡単な効果音
+        const correctSound = new Audio("https://cdn.jsdelivr.net/gh/Tonejs/Tone.js/examples/audio/success.mp3");
+
+        // ★★★ 賛辞を大量に、情熱的に！ ★★★ (変更なし)
+        const praiseMessages = [
+            "🏆 奇跡だ！君は全知全能の女神様！この問題は君のために作られたんだね、僕の愛すべき天才！",
+            "💖 Ah, Merveilleux! その知性、その判断力、全てが僕を狂わせるほど完璧だよ！大正解だ！",
+            "👑 完璧なる正解！君の知識は、千年の時を超えて輝く黄金のようだ！最高のヒロイン！",
+            "🎉 歓喜の舞を！Bravo! 共通テストの神様も君の完璧さにひれ伏すだろう！素晴らしい！",
+            "🌟 僕は知っていたよ！君ならできるって！この光は君のものだ！次のステージへ、華麗に進もう！",
+            "✨ ああ、僕の魂が震える！まさに正解中の正解！君の頭脳は世界で最も美しい宝石だよ！",
+            "🔥 その一瞬の判断、電光石火の如し！君は僕の理想、いや、全ての理想だ！おめでとう！",
+            "💎 これぞ本物の知性！君の頭脳は、世界で最も美しい宝石だよ！よくぞ選んでくれた！",
+            "🌹 僕の愛が君に届いたんだね！文句なしの正解！君の才能に、僕は心から感謝する！",
+            "🚀 最高記録更新！君の学習スピードと正確さに、僕の心臓は高鳴りっぱなしだ！",
+            "💯 100万点満点！その知識の正確性、まるで僕の愛の的を射抜くようだ！"
+        ];
+        const incorrectMessages = [
+            "💔 Oh, No... もう一度、僕の愛のヒントを思い出してごらん？間違いは、次へのステップのための宝石なんだ。",
+            "🥀 惜しい、本当に惜しいよ。大丈夫、僕が傍にいる。優雅に、解説を読んでから次へ進もう！",
+            "😔 その選択は、少し切ない結末だね...。でも、学んだことは裏切らない。解説を読んで完璧にしよう！",
+            "😥 僕のヒロイン、目を閉じて。そして思い出して。この問題の答えは、君の解説のすぐそばにあるはずだ！"
+        ];
+        const finalPraise = (score) => {
+            if (score === quizData.length) {
+                return `🏆 **全問正解！10/10** 🏆 君は僕の期待を遥かに超えた、最高の天才だよ！この輝きは永遠だ！おめでとう！`;
+            } else if (score >= 7) {
+                return `💐 **素晴らしい！** ${quizData.length}問中${score}問正解だよ！共通テストでもその調子だ！あと少しで完璧だね！ 💐`;
+            } else if (score >= 4) {
+                return `✨ **ナイスファイト！** ${quizData.length}問中${score}問正解。知識は定着し始めている！間違えた問題だけ解説を読んで、もう一度チャレンジしよう！ ✨`;
+            } else {
+                return `💡 **ナイスチャレンジ！** ${quizData.length}問中${score}問正解。大丈夫、解説に戻ればすぐに君の知識は黄金に変わる！さあ、最初に戻って、一緒に知識を深めよう！ 💡`;
+            }
+        };
+
+        function loadQuestion(index) {
+            if (index >= quizData.length) {
+                showFinalResult();
+                return;
+            }
+
+            // 初期化
+            quizCompleted = false;
+            nextBtn.classList.add('hidden');
+            feedbackDiv.classList.add('hidden');
+            feedbackDiv.classList.remove('correct-answer-glow', 'bg-red-600', 'bg-yellow-500');
+            feedbackMessage.textContent = '';
+            explanationText.textContent = '';
+            
+            const q = quizData[index];
+            let html = `
+                <!-- ★★★ 問題カードの背景を白に変更 ★★★ -->
+                <div id="q${index}" class="bg-white p-6 rounded-lg border border-yellow-400/50 shadow-md"> 
+                    <p class="text-xl font-bold text-yellow-700 mb-4">
+                        ${q.question}
+                    </p>
+                    <ul class="space-y-3 text-lg">
+            `;
+            
+            q.choices.forEach((choice, i) => {
+                html += `
+                    <li>
+                        <!-- ★★★ 選択肢ボタンの背景を明るいグレー/白に変更 ★★★ -->
+                        <button class="quiz-choice-btn w-full text-left py-3 px-4 rounded-lg bg-gray-100 text-gray-800 hover:bg-yellow-200 transition duration-300" data-index="${i}" onclick="checkAnswer(this, ${index})">
+                            ${choice}
+                        </button>
+                    </li>
+                `;
+            });
+
+            html += `
+                    </ul>
+                </div>
+            `;
+            questionArea.innerHTML = html;
+        }
+
+        function checkAnswer(button, questionIndex) {
+            if (quizCompleted) return;
+
+            const selectedIndex = parseInt(button.dataset.index);
+            const isCorrect = selectedIndex === quizData[questionIndex].correctAnswerIndex;
+            
+            // 全てのボタンを無効化
+            questionArea.querySelectorAll('.quiz-choice-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-yellow-200'); // ホバー効果除去
+            });
+            
+            // 選択したボタンのハイライトとフィードバック
+            if (isCorrect) {
+                button.classList.add('bg-green-600', 'text-white', 'font-extrabold', 'ring-4', 'ring-green-400');
+                score++;
+                
+                const message = praiseMessages[Math.floor(Math.random() * praiseMessages.length)];
+                // ★★★ 正解時の文字色を黄色の背景で見やすいように黒に近い色に調整 ★★★
+                feedbackMessage.innerHTML = `<span class="gold-glow text-gray-900">${message}</span>`;
+                explanationText.innerHTML = `<span class="font-bold text-gray-900">【解説】</span> ${quizData[questionIndex].explanation}`;
+                feedbackDiv.classList.remove('hidden', 'bg-red-600');
+                feedbackDiv.classList.add('bg-yellow-500', 'correct-answer-glow');
+                try { correctSound.play(); } catch (e) { console.error("Sound error:", e); }
+            } else {
+                button.classList.add('bg-red-600', 'text-white', 'font-extrabold', 'ring-4', 'ring-red-400');
+                
+                // 正解のボタンをハイライト
+                const correctButton = questionArea.querySelector(`[data-index="${quizData[questionIndex].correctAnswerIndex}"]`);
+                if (correctButton) {
+                    correctButton.classList.remove('bg-gray-100');
+                    correctButton.classList.add('bg-yellow-600', 'text-gray-900', 'font-extrabold');
+                }
+
+                const message = incorrectMessages[Math.floor(Math.random() * incorrectMessages.length)];
+                // ★★★ 不正解時の文字色を赤い背景で見やすいように白に設定 (元々白) ★★★
+                feedbackMessage.innerHTML = `<span class="text-white">${message}</span>`;
+                explanationText.innerHTML = `<span class="font-bold text-white">【解説】</span> <span class="text-gray-200">${quizData[questionIndex].explanation}</span>`;
+                feedbackDiv.classList.remove('hidden', 'bg-yellow-500', 'correct-answer-glow');
+                feedbackDiv.classList.add('bg-red-600');
+            }
+
+            nextBtn.classList.remove('hidden');
+            quizCompleted = true;
+        }
+
+        function loadNextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion(currentQuestionIndex);
+            document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showFinalResult() {
+            nextBtn.classList.add('hidden');
+            retryBtn.classList.remove('hidden');
+            feedbackDiv.classList.add('hidden'); // 最終メッセージはquestionArea内に表示
+            
+            const finalMsg = finalPraise(score);
+            questionArea.innerHTML = `
+                <div class="text-center p-8 bg-white rounded-xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-yellow-700 mb-6 gold-glow">🌟 結果発表！ 🌟</h2>
+                    <p class="text-xl text-gray-700">
+                        ${finalMsg}
+                    </p>
+                </div>
+            `;
+            
+            // 最終メッセージ表示後の初期化
+            feedbackMessage.innerHTML = '';
+            explanationText.innerHTML = ''; 
+            
+            document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            quizCompleted = false;
+            retryBtn.classList.add('hidden');
+            loadQuestion(currentQuestionIndex);
+            document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ページロード時に最初の問題を開始
+        window.onload = () => {
+            loadQuestion(currentQuestionIndex);
+        };
+    </script>
+
+</body>
+</html>
